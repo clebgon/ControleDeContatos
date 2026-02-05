@@ -1,24 +1,7 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\ControleDeContatos\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|c:\\controledecontatos\\controledecontatos\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|solutionrelative:controledecontatos\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|c:\\controledecontatos\\controledecontatos\\models\\usuariomodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|solutionrelative:controledecontatos\\models\\usuariomodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|c:\\controledecontatos\\controledecontatos\\repositorio\\usuariorepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|solutionrelative:controledecontatos\\repositorio\\usuariorepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|c:\\controledecontatos\\controledecontatos\\repositorio\\iusuariorepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{023A870C-2DC8-1298-28C4-75302771B3AD}|ControleDeContatos\\ControleDeContatos.csproj|solutionrelative:controledecontatos\\repositorio\\iusuariorepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "WorkspaceRootPath": "C:\\Projetos\\ControleDeContatos\\",
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -26,7 +9,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -47,58 +30,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "UsuarioModel.cs",
-              "DocumentMoniker": "C:\\ControleDeContatos\\ControleDeContatos\\Models\\UsuarioModel.cs",
-              "RelativeDocumentMoniker": "ControleDeContatos\\Models\\UsuarioModel.cs",
-              "ToolTip": "C:\\ControleDeContatos\\ControleDeContatos\\Models\\UsuarioModel.cs",
-              "RelativeToolTip": "ControleDeContatos\\Models\\UsuarioModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-02T21:01:02.82Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UsuarioRepositorio.cs",
-              "DocumentMoniker": "C:\\ControleDeContatos\\ControleDeContatos\\Repositorio\\UsuarioRepositorio.cs",
-              "RelativeDocumentMoniker": "ControleDeContatos\\Repositorio\\UsuarioRepositorio.cs",
-              "ToolTip": "C:\\ControleDeContatos\\ControleDeContatos\\Repositorio\\UsuarioRepositorio.cs",
-              "RelativeToolTip": "ControleDeContatos\\Repositorio\\UsuarioRepositorio.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB8AAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-02T20:47:54.879Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "IUsuarioRepositorio.cs",
-              "DocumentMoniker": "C:\\ControleDeContatos\\ControleDeContatos\\Repositorio\\IUsuarioRepositorio.cs",
-              "RelativeDocumentMoniker": "ControleDeContatos\\Repositorio\\IUsuarioRepositorio.cs",
-              "ToolTip": "C:\\ControleDeContatos\\ControleDeContatos\\Repositorio\\IUsuarioRepositorio.cs",
-              "RelativeToolTip": "ControleDeContatos\\Repositorio\\IUsuarioRepositorio.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-02T20:04:09.386Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "LoginController.cs",
-              "DocumentMoniker": "C:\\ControleDeContatos\\ControleDeContatos\\Controllers\\LoginController.cs",
-              "RelativeDocumentMoniker": "ControleDeContatos\\Controllers\\LoginController.cs",
-              "ToolTip": "C:\\ControleDeContatos\\ControleDeContatos\\Controllers\\LoginController.cs",
-              "RelativeToolTip": "ControleDeContatos\\Controllers\\LoginController.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-02T20:03:14.686Z",
-              "EditorCaption": ""
             }
           ]
         }

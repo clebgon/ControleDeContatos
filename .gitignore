@@ -1,0 +1,14 @@
+# Pastas de build
+bin/
+obj/
+
+# Pastas do Visual Studio.vs/
+
+# Arquivos temporários e de compilação
+*.log
+*.tmp
+*.cache
+*.pdb
+*.exe
+*.dll
+
