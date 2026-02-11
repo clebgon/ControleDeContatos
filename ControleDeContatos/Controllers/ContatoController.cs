@@ -105,7 +105,7 @@ namespace ControleDeContatos.Controllers
 
                 return View("Editar", contato);
             }
-            catch (System.Exception)
+            catch (System.Exception erro)
             {
                 TempData["MensagemErro"] = "Ops, não conseguimos atualizar seu contato, tente novamente, detalhe do erro: {erro.Message}";
                 return RedirectToAction("Index");

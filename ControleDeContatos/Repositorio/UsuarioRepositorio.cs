@@ -20,6 +20,11 @@ namespace ControleDeContatos.Repositorio
             return _context.Usuarios.FirstOrDefault(x => x.Login.ToUpper() == login.ToUpper());
         }
 
+        public UsuarioModel BuscarPorEmailELogin(string email, string login)
+        {
+            return _context.Usuarios.FirstOrDefault(x => x.Email.ToUpper() == email.ToUpper() && x.Login.ToUpper() == login.ToUpper());
+        }
+
         // Implementação de ListarPorId
         public UsuarioModel ListarPorId(int id)
         {
@@ -39,6 +44,8 @@ namespace ControleDeContatos.Repositorio
 
         public UsuarioModel Adicionar(UsuarioModel usuario)
         {
+            usuario.DataCadastro = DateTime.Now;
+            usuario.SetSenhaHash();
             _context.Usuarios.Add(usuario);
             _context.SaveChanges();
             return usuario;
@@ -46,22 +53,54 @@ namespace ControleDeContatos.Repositorio
 
         public UsuarioModel Atualizar(UsuarioModel usuario)
         {
+            // Verifica se o usuário enviado é nulo
+            if (usuario == null)
+                throw new ArgumentNullException(nameof(usuario), "Usuário não pode ser nulo.");
+
+            // Busca o usuário existente no banco
             UsuarioModel usuarioDB = ListarPorId(usuario.Id);
 
             if (usuarioDB == null)
                 throw new Exception("Erro na atualização: usuário não encontrado.");
 
+            // Valida campos obrigatórios
+            if (string.IsNullOrWhiteSpace(usuario.Nome))
+                throw new ArgumentException("Nome é obrigatório.", nameof(usuario.Nome));
+
+            if (string.IsNullOrWhiteSpace(usuario.Email))
+                throw new ArgumentException("Email é obrigatório.", nameof(usuario.Email));
+
+            if (string.IsNullOrWhiteSpace(usuario.Login))
+                throw new ArgumentException("Login é obrigatório.", nameof(usuario.Login));
+
+            // Atualiza apenas os campos que podem mudar
             usuarioDB.Nome = usuario.Nome;
             usuarioDB.Email = usuario.Email;
             usuarioDB.Login = usuario.Login;
             usuarioDB.Perfil = usuario.Perfil;
             usuarioDB.DataAtualizacao = DateTime.Now;
 
-            _context.Usuarios.Update(usuarioDB);
-            _context.SaveChanges();
+            // Atualiza a senha apenas se for informada
+            if (!string.IsNullOrWhiteSpace(usuario.Senha))
+            {
+                usuarioDB.Senha = usuario.Senha;
+                usuarioDB.SetSenhaHash(); // Aplica hash na nova senha
+            }
+
+            try
+            {
+                _context.Usuarios.Update(usuarioDB);
+                _context.SaveChanges();
+            }
+            catch (Exception erro)
+            {
+                // Mensagem de erro detalhada com interpolação
+                throw new Exception($"Ops, não conseguimos atualizar seu usuário, tente novamente. Detalhe do erro: {erro.Message}");
+            }
 
             return usuarioDB;
         }
+
 
         public bool Apagar(int id)
         {
@@ -75,6 +114,7 @@ namespace ControleDeContatos.Repositorio
 
             return true;
         }
-       
+
+        
     }
 }

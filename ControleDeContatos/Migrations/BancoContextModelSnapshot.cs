@@ -80,6 +80,9 @@ namespace ControleDeContatos.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("SenhaTemporaria")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios");
