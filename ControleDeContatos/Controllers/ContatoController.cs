@@ -1,22 +1,27 @@
 ﻿using ControleDeContatos.Filters;
+using ControleDeContatos.Helper;
 using ControleDeContatos.Models;
 using ControleDeContatos.Repositorio;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq.Expressions;
 
 namespace ControleDeContatos.Controllers
 {
     [PaginaParaUsuarioLogado]
     public class ContatoController : Controller
-    {       
+    {
         private readonly IContatoRepositorio _contatoRepositorio;
-        public ContatoController(IContatoRepositorio contatoRepositorio) 
+        private readonly ISessao _sessao;
+
+        public ContatoController(IContatoRepositorio contatoRepositorio, ISessao sessao)
         {
             _contatoRepositorio = contatoRepositorio;
+            _sessao = sessao;
         }
+
         public IActionResult Index()
         {
-            List<ContatoModel> contatos = _contatoRepositorio.BuscarTodos();
+            UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
+            List<ContatoModel> contatos = _contatoRepositorio.BuscarTodos(usuarioLogado.Id);
             return View(contatos);
         }
 
@@ -27,68 +32,80 @@ namespace ControleDeContatos.Controllers
 
         public IActionResult Editar(int id)
         {
+            UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
             ContatoModel contato = _contatoRepositorio.ListarPorId(id);
+
+            if (contato == null || contato.UsuarioId != usuarioLogado.Id)
+            {
+                return RedirectToAction("Index");
+            }
+
             return View(contato);
         }
 
         public IActionResult ApagarConfirmacao(int id)
         {
+            UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
             ContatoModel contato = _contatoRepositorio.ListarPorId(id);
+
+            if (contato == null || contato.UsuarioId != usuarioLogado.Id)
+            {
+                return RedirectToAction("Index");
+            }
+
             return View(contato);
         }
 
-        public IActionResult Apagar(int id) 
+        public IActionResult Apagar(int id)
         {
             try
             {
+                UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
+                ContatoModel contato = _contatoRepositorio.ListarPorId(id);
+
+                if (contato == null || contato.UsuarioId != usuarioLogado.Id)
+                {
+                    return RedirectToAction("Index");
+                }
+
                 bool apagado = _contatoRepositorio.Apagar(id);
 
-                if (apagado) 
-                {
-                    TempData["MensagemSucesso"] = "Contato apagado com sucesso!";
-                }
-
-                else 
-                {
-                    TempData["MensagemErro"] = "Ops, não conseguimos apagar seu contato!";
-                }
+                TempData["MensagemSucesso"] = apagado
+                    ? "Contato apagado com sucesso!"
+                    : "Ops, não conseguimos apagar seu contato!";
 
                 return RedirectToAction("Index");
             }
-
             catch (System.Exception erro)
             {
-                TempData["MensagemErro"] = $"Ops, não conseguimos apagar seu contato, mais detalhes erro: {erro.Message}";
+                TempData["MensagemErro"] = $"Erro ao apagar contato: {erro.Message}";
                 return RedirectToAction("Index");
-
             }
-
-            
         }
 
         [HttpPost]
-        public IActionResult Criar(ContatoModel contato) 
+        public IActionResult Criar(ContatoModel contato)
         {
-            try 
+            try
             {
                 if (ModelState.IsValid)
                 {
+                    UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
+                    contato.UsuarioId = usuarioLogado.Id;
+
                     _contatoRepositorio.Adicionar(contato);
+
                     TempData["MensagemSucesso"] = "Contato cadastrado com sucesso";
                     return RedirectToAction("Index");
                 }
 
-
                 return View(contato);
-
             }
-            catch (System.Exception) 
+            catch (System.Exception erro)
             {
-                TempData["MensagemErro"] = "Ops, não conseguimos cadastrar seu contato, tente novamente, detalhe do erro: {erro.Message}";
-                return RedirectToAction("Index");
-
+                TempData["MensagemErro"] = $"Erro ao cadastrar contato: {erro.Message}";
+                return View(contato);
             }
-            
         }
 
         [HttpPost]
@@ -98,7 +115,20 @@ namespace ControleDeContatos.Controllers
             {
                 if (ModelState.IsValid)
                 {
+                    UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
+
+                    // Garante que o contato pertence ao usuário
+                    ContatoModel contatoBanco = _contatoRepositorio.ListarPorId(contato.Id);
+
+                    if (contatoBanco == null || contatoBanco.UsuarioId != usuarioLogado.Id)
+                    {
+                        return RedirectToAction("Index");
+                    }
+
+                    contato.UsuarioId = usuarioLogado.Id;
+
                     _contatoRepositorio.Atualizar(contato);
+
                     TempData["MensagemSucesso"] = "Contato alterado com sucesso";
                     return RedirectToAction("Index");
                 }
@@ -107,12 +137,9 @@ namespace ControleDeContatos.Controllers
             }
             catch (System.Exception erro)
             {
-                TempData["MensagemErro"] = "Ops, não conseguimos atualizar seu contato, tente novamente, detalhe do erro: {erro.Message}";
+                TempData["MensagemErro"] = $"Erro ao atualizar contato: {erro.Message}";
                 return RedirectToAction("Index");
-
             }
-
-        }       
-
+        }
     }
 }

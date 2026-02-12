@@ -11,6 +11,8 @@ builder.Services.AddDbContext<BancoContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DataBase")));
 
+builder.Services.AddDistributedMemoryCache(); // 🔴 FALTAVA ISSO
+
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSession();
 
@@ -26,7 +28,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseSession();
+app.UseSession(); // correto
 
 app.MapControllerRoute(
     name: "default",

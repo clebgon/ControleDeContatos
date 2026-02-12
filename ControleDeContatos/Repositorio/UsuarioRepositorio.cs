@@ -101,6 +101,31 @@ namespace ControleDeContatos.Repositorio
             return usuarioDB;
         }
 
+        public bool AlterarSenha(AlterarSenhaModel alterarSenhaModel)
+        {
+            UsuarioModel usuarioDB = BuscarPorID(alterarSenhaModel.Id);
+
+            if (usuarioDB == null)
+                return false;
+
+            // Verifica se a senha atual está correta
+            if (!usuarioDB.SenhaValida(alterarSenhaModel.SenhaAtual))
+                return false;
+
+            // Verifica se a nova senha é igual à atual
+            if (usuarioDB.SenhaValida(alterarSenhaModel.NovaSenha))
+                return false;
+
+            usuarioDB.SetNovaSenha(alterarSenhaModel.NovaSenha);
+            usuarioDB.DataAtualizacao = DateTime.Now;
+
+            _context.Usuarios.Update(usuarioDB);
+            _context.SaveChanges();
+
+            return true;
+        }
+
+
 
         public bool Apagar(int id)
         {
@@ -114,7 +139,6 @@ namespace ControleDeContatos.Repositorio
 
             return true;
         }
-
         
     }
 }

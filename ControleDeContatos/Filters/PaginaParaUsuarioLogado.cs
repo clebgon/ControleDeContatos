@@ -11,18 +11,29 @@ namespace ControleDeContatos.Filters
         public override void OnActionExecuting(ActionExecutingContext context)
         {
             string sessaoUsuario = context.HttpContext.Session.GetString("sessaoUsuarioLogado");
+
             if (string.IsNullOrEmpty(sessaoUsuario))
             {
-                context.Result = new RedirectToRouteResult(new RouteValueDictionary { { "controller", "Login" }, { "action", "Index" } });
+                context.Result = new RedirectToRouteResult(
+                    new RouteValueDictionary {
+                { "controller", "Login" },
+                { "action", "Index" }
+                    });
+                return; // 🔴 MUITO IMPORTANTE
             }
-            else 
+
+            UsuarioModel usuario = JsonConvert.DeserializeObject<UsuarioModel>(sessaoUsuario);
+
+            if (usuario == null)
             {
-                UsuarioModel usuario = JsonConvert.DeserializeObject<UsuarioModel>(sessaoUsuario);
-                if (usuario == null) 
-                {
-                    context.Result = new RedirectToRouteResult(new RouteValueDictionary { { "controller", "Login" }, { "action", "Index" } });
-                }
+                context.Result = new RedirectToRouteResult(
+                    new RouteValueDictionary {
+                { "controller", "Login" },
+                { "action", "Index" }
+                    });
+                return; // 🔴 MUITO IMPORTANTE
             }
+
             base.OnActionExecuting(context);
         }
     }

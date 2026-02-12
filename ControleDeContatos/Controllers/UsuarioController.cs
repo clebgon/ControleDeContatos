@@ -57,7 +57,7 @@ namespace ControleDeContatos.Controllers
 
             catch (System.Exception erro)
             {
-                TempData["MensagemErro"] = $"Ops, não conseguimos apagar seu usuario, mais detalhes erro: {erro.Message}";
+                TempData["MensagemErro"] = $"Ops, não conseguimos apagar seu usuario, detalhe do erro: {erro.Message}";
                 return RedirectToAction("Index");
 
             }
