@@ -12,3 +12,10 @@ obj/
 *.exe
 *.dll
 
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.log
+*.tmp
