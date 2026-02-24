@@ -5,12 +5,26 @@
 
 $(document).ready(function () {
     getDatatable('#table-contatos');
-    getDatatable('#table-usuarios')
-    
+    getDatatable('#table-usuarios');
+
+    $('.btn-total-contatos').click(function () {
+        var usuarioId = $(this).attr('usuario-id');
+
+        $.ajax({
+            type: 'GET',
+            url: '/Usuario/ListarContatosPorUsuarioId/' + usuarioId,
+            success: function (result) {
+                $("#listaContatosUsuario").html(result);
+                $('#modalContatosUsuario').modal();
+                getDatatable('#table-contatos-usuario');
+            }
+        });
+
+    });
+
 })
 
-function getDatatable(id)
-{
+function getDatatable(id) {
     $(id).DataTable({
         "ordering": true,
         "paging": true,

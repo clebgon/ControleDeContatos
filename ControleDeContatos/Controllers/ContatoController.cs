@@ -20,8 +20,17 @@ namespace ControleDeContatos.Controllers
 
         public IActionResult Index()
         {
-            UsuarioModel usuarioLogado = _sessao.BuscarSessaoDoUsuario();
-            List<ContatoModel> contatos = _contatoRepositorio.BuscarTodos(usuarioLogado.Id);
+            var usuario = _sessao.BuscarSessaoDoUsuario();
+
+            if (usuario == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+
+            int usuarioId = usuario.Id;
+
+            var contatos = _contatoRepositorio.BuscarTodos(usuarioId);
+
             return View(contatos);
         }
 

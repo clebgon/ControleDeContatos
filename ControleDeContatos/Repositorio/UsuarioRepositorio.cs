@@ -1,5 +1,6 @@
 ﻿using ControleDeContatos.Data;
 using ControleDeContatos.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,7 +29,7 @@ namespace ControleDeContatos.Repositorio
         // Implementação de ListarPorId
         public UsuarioModel ListarPorId(int id)
         {
-            return _context.Usuarios.FirstOrDefault(u => u.Id == id);
+            return _context.Usuarios.FirstOrDefault(x => x.Id == id);
         }
 
         // Implementação de BuscarPorID chamando ListarPorId
@@ -39,7 +40,9 @@ namespace ControleDeContatos.Repositorio
 
         public List<UsuarioModel> BuscarTodos()
         {
-            return _context.Usuarios.ToList();
+            return _context.Usuarios
+                .Include(x => x.Contatos)
+                .ToList();
         }
 
         public UsuarioModel Adicionar(UsuarioModel usuario)
